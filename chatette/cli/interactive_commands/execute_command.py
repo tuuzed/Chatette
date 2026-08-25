@@ -4,8 +4,6 @@ Contains the strategy class that represents the interactive mode command
 `execute` which opens a file containing a bunch of commands and executes them.
 """
 
-import io
-
 from chatette.cli.interactive_commands.command_strategy import \
     CommandStrategy, REDIRECTION_SYM, REDIRECTION_APPEND_SYM
 
@@ -25,7 +23,7 @@ class ExecuteCommand(CommandStrategy):
             return
 
         # TODO there may be a better way to get the file name
-        with io.open(self.split_exact_unit_name(self.command_tokens[1])[0], 'r') as command_file:
+        with open(self.split_exact_unit_name(self.command_tokens[1])[0], mode="r", encoding="utf-8") as command_file:
             commands = [
                 line.rstrip()
                 for line in command_file.readlines()

@@ -4,7 +4,6 @@ Contains the interpreter that runs in a terminal in interactive mode.
 """
 
 from __future__ import print_function
-import io
 from six.moves import input
 
 from chatette import __version__
@@ -48,7 +47,7 @@ class CommandLineInterpreter(Singleton):
         """
         print("Executing commands from file " + commands_file_path)
         stop = False
-        with io.open(commands_file_path, 'r', encoding="utf-8") as f:
+        with open(commands_file_path, mode="r", encoding="utf-8") as f:
             for l in f:
                 if not l.isspace() and not l.lstrip().startswith("//"):
                     stop = self.interpret_command(l.rstrip(), quiet=True)

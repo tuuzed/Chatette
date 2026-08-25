@@ -6,7 +6,6 @@ that is in the state of the current parser.
 """
 
 from __future__ import print_function
-import io
 
 from chatette.cli.interactive_commands.command_strategy import CommandStrategy
 from chatette.utils import cast_to_unicode
@@ -25,7 +24,7 @@ class SaveCommand(CommandStrategy):
 
         template_filepath = self.command_tokens[1]
         definitions = AST.get_or_create()
-        with io.open(template_filepath, 'w+') as f:
+        with open(template_filepath, mode="w+", encoding="utf-8") as f:
             for intent_name in definitions._intent_definitions:
                 intent = definitions._intent_definitions[intent_name]
                 print(cast_to_unicode(intent.as_template_str() + '\n'), file=f)

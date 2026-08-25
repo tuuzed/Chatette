@@ -3,8 +3,6 @@ Module `chatette.parsing.line_count_file_wrapper`.
 Contains a wrapper of `io.File` that counts on which line it is currently.
 """
 
-import io
-
 from chatette.utils import cast_to_unicode
 
 
@@ -15,7 +13,7 @@ class LineCountFileWrapper(object):
 
     def __init__(self, filepath, mode='r'):
         self.name = cast_to_unicode(filepath)
-        self.f = io.open(filepath, mode)
+        self.f = open(filepath, mode=mode, encoding="utf-8")
         self.line_nb = 0
 
     def close(self):

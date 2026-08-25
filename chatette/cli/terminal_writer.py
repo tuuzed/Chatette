@@ -5,7 +5,6 @@ Contains a wrapper of the output of commands, that can write to the terminal
 """
 
 from __future__ import print_function
-import io
 import os.path
 from enum import Enum
 
@@ -83,9 +82,9 @@ class TerminalWriter(object):
         if self.redirection_file_path is not None:
             # Create file if it doesn't exist
             if not os.path.isfile(self.redirection_file_path):
-                io.open(self.redirection_file_path, 'w+').close()
+                open(self.redirection_file_path, mode="w+", encoding="utf-8").close()
             # Write to the file if needed
             if self.buffered_text is not None:
-                with io.open(self.redirection_file_path, self._file_mode) as f:
+                with open(self.redirection_file_path, mode=self._file_mode, encoding="utf-8") as f:
                     print(self.buffered_text, '\n', sep='', file=f)
         self.buffered_text = None

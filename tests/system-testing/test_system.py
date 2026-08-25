@@ -4,7 +4,7 @@ Tests the whole system as a black box.
 """
 
 import os
-import io, shutil
+import shutil
 from six.moves import getcwd
 
 import pytest
@@ -107,7 +107,7 @@ class TestSystem(object):
     def get_legal_examples(input_filepath):
         """Returns the list of all legal examples for file `input_filepath`."""
         solution_filepath = TestSystem.get_solution_filepath(input_filepath)
-        with io.open(solution_filepath, 'r') as f:
+        with open(solution_filepath, mode='r', encoding="utf-8") as f:
             solution_examples = f.readlines()
         return [
             {
@@ -127,7 +127,7 @@ class TestSystem(object):
         syn_filepath = TestSystem.get_synonym_solution_filepath(input_filepath)
         if not os.path.isfile(syn_filepath):
             return None
-        with io.open(syn_filepath, 'r') as f:
+        with open(syn_filepath, mode='r', encoding="utf-8") as f:
             result = dict()
             for l in f:
                 if not l.startswith('#'):

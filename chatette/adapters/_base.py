@@ -5,7 +5,6 @@ Contains the definition of the superclass for all adapters and
 for the batches of examples written to output files.
 """
 
-import io
 import os
 
 from abc import ABCMeta, abstractmethod
@@ -53,7 +52,7 @@ class Adapter(with_metaclass(ABCMeta, object)):
                 self.__get_file_name(
                     batch, output_directory, single_file_output
                 )
-            with io.open(output_file_path, 'w') as output_file:
+            with open(output_file_path, mode="w", encoding="utf-8") as output_file:
                 self._write_batch(output_file, batch)
 
     @classmethod

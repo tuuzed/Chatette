@@ -4,6 +4,7 @@ Defines a factory method that allows to create an adapter from a string name.
 """
 
 from chatette.adapters.jsonl import JsonListAdapter
+from chatette.adapters.jsonl_bert_nlu import JsonListBertNluAdapter
 from chatette.adapters.rasa import RasaAdapter
 from chatette.adapters.rasa_md import RasaMdAdapter
 
@@ -15,6 +16,7 @@ def create_adapter(adapter_name, base_filepath=None):
         - 'rasa': RasaAdapter
         - 'rasa-md' or 'rasamd': RasaMdAdapter
         - 'jsonl': JsonListAdapter
+        - 'jsonl-bert-nlu': JsonListBertNluAdapter
     """
     if adapter_name is None:
         return None
@@ -25,4 +27,6 @@ def create_adapter(adapter_name, base_filepath=None):
         return RasaMdAdapter(base_filepath)
     elif adapter_name == 'jsonl':
         return JsonListAdapter(base_filepath)
+    elif adapter_name == 'jsonl-bert-nlu':
+            return JsonListBertNluAdapter(base_filepath)
     raise ValueError("Unknown adapter was selected.")

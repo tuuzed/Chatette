@@ -9,14 +9,14 @@ from setuptools import find_packages, setup
 # https://the-hitchhikers-guide-to-packaging.readthedocs.io/en/latest/quickstart.html
 
 setup(
-    name="chatette",
+    name="chatette-bert-nlu",
     version="1.6.3",
     description="A dataset generator for Rasa NLU",
     author="SimGus",
     license="MIT",
     url="https://github.com/SimGus/Chatette",
     packages=find_packages(),
-    long_description=open(join(dirname(__file__), "README.md")).read(),
+    long_description=open(join(dirname(__file__), "README.md"), encoding="utf-8").read(),
     long_description_content_type="text/markdown",
     classifiers=[
         "Programming Language :: Python :: 2.7",

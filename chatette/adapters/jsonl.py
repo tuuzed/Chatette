@@ -1,5 +1,4 @@
 # coding: utf-8
-import io
 import json
 import os
 
@@ -30,7 +29,7 @@ class JsonListAdapter(Adapter):
         processed_synonyms = self.__format_synonyms(synonyms)
         if processed_synonyms is not None:
             synonyms_file_path = os.path.join(output_directory, "synonyms.json")
-            with io.open(synonyms_file_path, 'w') as output_file:
+            with open(synonyms_file_path, mode='w', encoding="utf-8") as output_file:
                 output_file.write(
                     json.dumps(
                         cast_to_unicode(processed_synonyms),
