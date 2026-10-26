@@ -7,7 +7,7 @@ from chatette.utils import cast_to_unicode
 from ._base import Adapter
 
 
-class JsonListBertNluAdapter(Adapter):
+class JsonListBertJointNluAdapter(Adapter):
     @classmethod
     def _get_file_extension(cls):
         return "jsonl"
@@ -40,7 +40,7 @@ class JsonListBertNluAdapter(Adapter):
         )
 
     def write(self, output_directory, examples, synonyms):
-        super(JsonListBertNluAdapter, self).write(output_directory, examples, synonyms)
+        super(JsonListBertJointNluAdapter, self).write(output_directory, examples, synonyms)
 
         processed_synonyms = self.__format_synonyms(synonyms)
         if processed_synonyms is not None:

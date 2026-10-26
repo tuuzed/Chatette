@@ -79,9 +79,9 @@ def _add_optional_arguments(argument_parser):
     )
     argument_parser.add_argument(
         "-a", "--adapter", dest="adapter", required=False,
-        type=str, default="jsonl-bert-nlu",
+        type=str, default="jsonl-bert-joint-nlu",
         help="Write adapter. " + \
-             "Possible values: ['rasa', 'rasamd' or 'rasa-md', 'jsonl', 'jsonl-bert-nlu']"
+             "Possible values: ['rasa', 'rasamd' or 'rasa-md', 'jsonl', 'jsonl-bert-joint-nlu']"
     )
     argument_parser.add_argument(
         "--base-file", dest="base_filepath",

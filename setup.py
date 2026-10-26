@@ -9,7 +9,7 @@ from setuptools import find_packages, setup
 # https://the-hitchhikers-guide-to-packaging.readthedocs.io/en/latest/quickstart.html
 
 setup(
-    name="chatette-bert-nlu",
+    name="chatette-bert-joint-nlu",
     version="1.6.3",
     description="A dataset generator for Rasa NLU",
     author="SimGus",
